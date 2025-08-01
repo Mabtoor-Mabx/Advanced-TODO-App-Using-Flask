@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Welcome {{current_user.username}}  </h2>
+
+<form action="" method="POST">
+
+    {{form.hidden_tag()}}
+    {{form.title.label}} {{form.title(class='form-control')}}
+    <br>
+    {{form.submit(class = "btn btn-success")}}
+</form>
+
+
+<h3 class="mt-5">Your Tasks</h3>
+<ul class="list-group">
+    {% for task  in tasks  %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{task.title}} -  <span class="badge bg-warning">
+            {{task.status}} </span>
+        <div>
+            <a href="{{url_for('main.update', task_id= task.id, status = 'Working')}}" class="btn btn-sm btn-info" > Working</a>
+            <a href="{{url_for('main.update', task_id = task.id, status = 'Done')}}" class="btn btn-sm btn-success"> Done</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+
+
+
+{% endblock content %}
